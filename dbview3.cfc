@@ -45,7 +45,7 @@ This component depends on having the timespans request.timeLong and request.time
 		<cfset this.initializeObject(theOrderField, theTable, theObject, theDatasource, bUsesTombstoning)>
 
 		<cfset this.theNameField = theNameField>
-		<cfset this.listViewFieldList = REReplace(',#listViewFieldList#', ',[[:space:]]+', ',', 'all')>
+		<cfset this.listViewFieldList = REReplace(',#listViewFieldList#', ',\s+', ',', 'all')>
 		<cfif isdefined('theObjectMap')>
 			<cfset this.objectMap = theObjectMap>
 		<cfelse>
