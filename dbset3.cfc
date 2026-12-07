@@ -366,7 +366,7 @@ Sample constructor code for use in child component:
 
 		<cfif arguments.showNewObjLink>
 			<cfset strObjName = replace(this.theObject, '_', ' ', 'all')>
-			<cfset strObjName = REreplace(strObjName, '((^| ))([a-zA-Z])', '\1\u\3', 'all')>
+			<cfset strObjName = REreplace(strObjName, '((^| ))([a-zA-Z])', function(data) { return data.match[2] & UCase(data.match[4]); }, 'all')>
 			<cfoutput>
 			<p><a href="#editLink#id=">New #strObjName#</a></p>
 			</cfoutput>

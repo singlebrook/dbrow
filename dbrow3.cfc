@@ -210,7 +210,7 @@
 			}
 			for( var i in variables.properties ){
 				if (NOT StructKeyExists(this.stLabel, i) ) {
-					this.stLabel[i] = REReplace(Replace(i, '_', ' ', 'all'), '((^| ))([a-zA-Z])', '\1\u\3', 'all');
+					this.stLabel[i] = REReplace(Replace(i, '_', ' ', 'all'), '((^| ))([a-zA-Z])', function(data) { return data.match[2] & UCase(data.match[4]); }, 'all');
 				}
 			}
 			/* Done setting up labels - leon 2/4/06 */
